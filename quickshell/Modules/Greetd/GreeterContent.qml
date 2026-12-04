@@ -96,7 +96,9 @@ Item {
     property bool isPrimaryScreen: !Quickshell.screens?.length || screen?.name === Quickshell.screens[0]?.name
 
     property bool weatherInitialized: false
-    property int memoryFlushDelayMs: 120
+    // Also covers GreeterSurface's fade-out: greetd kills the greeter as soon
+    // as the session launches, which would cut the animation short.
+    property int memoryFlushDelayMs: 300
     property string pendingLaunchCommand: ""
     property string pendingLaunchSessionId: ""
     property var pendingLaunchEnv: []
